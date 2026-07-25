@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StockWise — Stock Registry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="sales.css" />
+    <link rel="stylesheet" href="inventory-updates.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#dashboard"><span class="brand-mark">S</span><span>stock<span>wise</span></span></a>
+        <p class="workspace">WORKSPACE</p>
+        <nav class="nav" aria-label="Main navigation">
+          <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+          <button class="nav-link" data-page="stocks"><span>▣</span> Stocks <i id="stockCount">0</i></button>
+          <button class="nav-link" data-page="sales"><span>◈</span> Sales</button>
+          <button class="nav-link" data-page="reports"><span>▤</span> Reports</button>
+        </nav>
+        <div class="sidebar-bottom"><div class="help-icon">?</div><div><b>Need help?</b><small>Read our quick guide</small></div></div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="menu-button" aria-label="Open navigation">☰</button>
+          <div><p class="eyebrow">INVENTORY OVERVIEW</p><h1 id="pageTitle">Good morning, Alex</h1></div>
+          <div class="user"><div class="avatar">AM</div><div><b>Alex Morgan</b><small>Administrator</small></div><span class="chevron">⌄</span></div>
+        </header>
+
+        <section id="dashboard" class="page active">
+          <div class="page-actions"><div class="date-range"><span>◷</span><input id="dashStart" type="date" /><span>to</span><input id="dashEnd" type="date" /></div><button id="quickAdd" hidden type="button"></button></div>
+          <div class="stat-grid">
+            <article class="stat-card"><div class="stat-icon blue">◫</div><p>Total stock value</p><h2 id="totalValue">₹0</h2><small id="valueDelta">All recorded stock</small></article>
+            <article class="stat-card"><div class="stat-icon amber">▤</div><p>Total units in stock</p><h2 id="totalUnits">0</h2><small id="unitDelta">Across all products</small></article>
+            <article class="stat-card"><div class="stat-icon green">↗</div><p>Stock received</p><h2 id="receivedUnits">0</h2><small id="receivedInfo">In selected date range</small></article>
+            <article class="stat-card"><div class="stat-icon red">!</div><p>Low stock items</p><h2 id="lowStock">0</h2><small class="warning" id="lowInfo">Need attention</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel chart-panel"><div class="panel-heading"><div><h3>Inventory movement</h3><p>Items received over time</p></div><span class="legend"><i></i>Stock received</span></div><div class="chart-wrap"><canvas id="movementChart"></canvas></div></article>
+            <article class="panel category-panel"><div class="panel-heading"><div><h3>Stock by category</h3><p>Current unit distribution</p></div><button class="text-button" data-page-target="reports">View report →</button></div><div id="categoryList" class="category-list"></div></article>
+          </div>
+          <article class="panel recent-panel"><div class="panel-heading"><div><h3>Recent stock entries</h3><p>Latest additions to your inventory</p></div><button class="text-button" data-page-target="stocks">View all →</button></div><div class="table-wrap"><table><thead><tr><th>ITEM</th><th>CATEGORY</th><th>QUANTITY</th><th>UNIT PRICE</th><th>DATE ADDED</th><th>STATUS</th></tr></thead><tbody id="recentTable"></tbody></table></div></article>
+        </section>
+
+        <section id="stocks" class="page">
+          <div class="page-intro"><div><h2>Stock inventory</h2><p>Manage every item in your stock registry.</p></div><button class="btn primary open-add">+ Add stock</button></div>
+          <div class="filter-bar"><label class="search"><span>⌕</span><input id="stockSearch" placeholder="Search by item, SKU or category" /></label><label><span>Category</span><select id="stockCategory"><option value="">All categories</option></select></label><label><span>From</span><input id="stockFrom" type="date" /></label><label><span>To</span><input id="stockTo" type="date" /></label><button class="btn secondary" id="clearStockFilters">Clear</button></div>
+          <article class="panel inventory-table"><div class="table-title"><div><h3>All stock items</h3><p id="stockResultText">0 items</p></div><button class="icon-button" id="exportStock" title="Export CSV">⇩</button></div><div class="table-wrap"><table><thead><tr><th>ITEM</th><th>SKU</th><th>CATEGORY</th><th>IN STOCK</th><th>UNIT PRICE</th><th>VALUE</th><th>DATE ADDED</th><th></th></tr></thead><tbody id="stocksTable"></tbody></table></div></article>
+        </section>
+
+        <section id="reports" class="page">
+          <div class="page-intro"><div><h2>Inventory reports</h2><p>Filter, analyse and export your stock data.</p></div><div class="export-actions"><button class="btn secondary" id="exportPdf">⇩ PDF</button><button class="btn primary" id="exportExcel">⇩ Excel</button><button id="exportReport" hidden type="button"></button></div></div>
+          <div class="filter-bar report-filters"><label><span>Stock item</span><select id="reportItem"><option value="">All stock items</option></select></label><label><span>Category</span><select id="reportCategory"><option value="">All categories</option></select></label><label><span>From</span><input id="reportFrom" type="date" /></label><label><span>To</span><input id="reportTo" type="date" /></label><button class="btn secondary" id="clearReportFilters">Clear</button></div>
+          <div class="report-summary"><div><p>Filtered stock value</p><h2 id="reportValue">₹0</h2></div><div><p>Stock entries</p><h2 id="reportEntries">0</h2></div><div><p>Units available</p><h2 id="reportUnits">0</h2></div></div>
+          <article class="panel inventory-table"><div class="table-title"><div><h3>Report results</h3><p id="reportResultText">0 matching entries</p></div></div><div class="table-wrap"><table><thead><tr><th>ITEM</th><th>SKU</th><th>CATEGORY</th><th>QUANTITY</th><th>UNIT PRICE</th><th>VALUE</th><th>DATE ADDED</th><th>SUPPLIER</th></tr></thead><tbody id="reportsTable"></tbody></table></div></article>
+        </section>
+        <section id="sales" class="page">
+          <div class="page-intro"><div><h2>Sales</h2><p>Find an item, record a sale, and generate a customer bill.</p></div></div>
+          <div class="filter-bar"><label class="search"><span>⌕</span><input id="saleSearch" placeholder="Search stock by item, SKU or category" /></label><label><span>Category</span><select id="saleCategory"><option value="">All categories</option></select></label></div>
+          <article class="panel inventory-table"><div class="table-title"><div><h3>Available stock</h3><p id="saleResultText">0 available items</p></div></div><div class="table-wrap"><table><thead><tr><th>ITEM</th><th>SKU</th><th>CATEGORY</th><th>AVAILABLE</th><th>UNIT PRICE</th><th></th></tr></thead><tbody id="salesStockTable"></tbody></table></div></article>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="stockModal"><form class="modal" id="stockForm"><div class="modal-head"><div><p class="eyebrow">INVENTORY</p><h2 id="modalTitle">Add stock item</h2></div><button type="button" class="close-modal">×</button></div><input type="hidden" id="recordId" /><div class="form-grid"><label>Item name<input id="itemName" required placeholder="e.g. Wireless keyboard" /></label><label>SKU / Item code<input id="sku" required placeholder="e.g. KEY-100" /></label><label>Category<input id="category" required placeholder="e.g. Electronics" /></label><label>Supplier<input id="supplier" placeholder="e.g. Acme Supplies" /></label><label>Quantity<input id="quantity" type="number" min="0" required placeholder="0" /></label><label>Low-stock level<input id="threshold" type="number" min="0" required value="10" /></label><label>Unit price (₹)<input id="price" type="number" min="0" step="0.01" required placeholder="0.00" /></label><label>Date added<input id="dateAdded" type="date" required /></label></div><label class="full-label">Notes<textarea id="notes" rows="3" placeholder="Optional notes about this stock item"></textarea></label><div class="modal-actions"><button type="button" class="btn secondary close-modal">Cancel</button><button class="btn primary" type="submit">Save stock</button></div></form></div>
+    <div class="modal-backdrop" id="confirmModal"><div class="confirm-dialog"><div class="danger-icon">!</div><h2>Delete stock item?</h2><p>This will permanently remove the item from your registry.</p><div class="modal-actions"><button class="btn secondary" id="cancelDelete">Cancel</button><button class="btn danger" id="confirmDelete">Delete item</button></div></div></div>
+    <div class="modal-backdrop" id="detailsModal"><div class="details-dialog"><div class="modal-head"><div><p class="eyebrow">STOCK DETAILS</p><h2 id="detailsTitle">Item details</h2></div><button type="button" class="close-details close-modal">×</button></div><div id="detailsContent" class="details-content"></div><div class="modal-actions"><button class="btn secondary close-details">Close</button><button class="btn primary" id="detailsEdit">Edit item</button></div></div></div>
+    <div class="modal-backdrop" id="saleModal"><form class="modal sale-modal" id="saleForm"><div class="modal-head"><div><p class="eyebrow">NEW SALE</p><h2>Record sale</h2></div><button type="button" class="close-sale close-modal">×</button></div><input type="hidden" id="saleStockId" /><div class="sale-product" id="saleProduct"></div><div class="form-grid"><label>Customer name<input id="customerName" required minlength="2" maxlength="80" placeholder="Customer name" /></label><label>Phone number<input id="customerPhone" required type="tel" inputmode="numeric" pattern="[0-9]{10}" minlength="10" maxlength="10" placeholder="10-digit phone number" /></label><label>Quantity sold<input id="saleQuantity" required type="number" min="1" step="1" /></label><label>Sale date<input id="saleDate" required type="date" /></label></div><div class="bill-total"><span>Bill total</span><b id="saleTotal">₹0</b></div><div class="modal-actions"><button type="button" class="btn secondary close-sale">Cancel</button><button type="button" class="btn secondary" id="previewBill">Preview PDF</button><button class="btn primary" type="submit">Save & download bill</button></div></form></div>
+    <div class="modal-backdrop" id="billModal"><div class="bill-dialog"><div class="modal-head"><div><p class="eyebrow">BILL PREVIEW</p><h2>Customer invoice</h2></div><button type="button" class="close-bill close-modal">×</button></div><iframe id="billPreview" title="Bill PDF preview"></iframe><div class="modal-actions"><button class="btn secondary close-bill">Close</button><button class="btn primary" id="downloadBill">Download PDF</button></div></div></div>
+    <div class="toast" id="toast"></div>
+    <script src="app.js"></script>
+    <script src="exports.js"></script>
+    <script src="database.js"></script>
+    <script src="sales.js"></script>
+    <script src="inventory-updates.js"></script>
+    <script src="invoice-pdf.js"></script>
+    <script src="validation.js"></script>
+  </body>
+</html>
